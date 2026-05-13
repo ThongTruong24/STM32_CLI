@@ -1,0 +1,5 @@
+../src/driver/spi/drv_spi.c:8:27:select_spi	16	static
+../src/driver/spi/drv_spi.c:21:9:drv_spi_is_enabled	16	static
+../src/driver/spi/drv_spi.c:34:9:drv_spi_write	32	static
+../src/driver/spi/drv_spi.c:48:9:drv_spi_read	32	static
+../src/driver/spi/drv_spi.c:62:9:drv_spi_transfer	40	static

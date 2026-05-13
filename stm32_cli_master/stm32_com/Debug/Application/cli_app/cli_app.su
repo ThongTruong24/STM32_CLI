@@ -1,0 +1,15 @@
+../Application/cli_app/cli_app.c:98:16:parse_u32_limit	16	static
+../Application/cli_app/cli_app.c:140:16:parse_u16	16	static
+../Application/cli_app/cli_app.c:351:16:parse_u8	16	static
+../Application/cli_app/cli_app.c:181:16:parse_bus	24	static
+../Application/cli_app/cli_app.c:93:16:streq	8	static
+../Application/cli_app/cli_app.c:221:13:publish_pc_command	88	static
+../Application/cli_app/cli_app.c:48:13:write_raw.part.0	8	static
+../Application/cli_app/cli_app.c:79:13:write_i32	40	static
+../Application/cli_app/cli_app.c:237:13:handle_led	24	static
+../Application/cli_app/cli_app.c:291:13:handle_board	32	static
+../Application/cli_app/cli_app.c:963:13:execute_current_line	200	static
+../Application/cli_app/cli_app.c:58:6:cli_app_write	0	static
+../Application/cli_app/cli_app.c:977:6:cli_app_init	8	static
+../Application/cli_app/cli_app.c:987:6:cli_app_rx_byte	16	static
+../Application/cli_app/cli_app.c:998:6:cli_app_update	184	static

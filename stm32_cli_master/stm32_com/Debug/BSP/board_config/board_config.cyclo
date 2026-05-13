@@ -1,0 +1,2 @@
+../BSP/board_config/board_config.c:28:9:board_config_apply	16
+../BSP/board_config/board_config.c:68:13:board_config_bus_name	2

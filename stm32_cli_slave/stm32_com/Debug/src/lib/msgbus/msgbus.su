@@ -1,0 +1,4 @@
+../src/lib/msgbus/msgbus.c:12:6:msgbus_init	8	static
+../src/lib/msgbus/msgbus.c:17:9:msgbus_publish	16	static
+../src/lib/msgbus/msgbus.c:29:9:msgbus_copy	24	static
+../src/lib/msgbus/msgbus.c:49:10:msgbus_sequence	16	static

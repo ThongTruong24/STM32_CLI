@@ -1,0 +1,4 @@
+../src/modules/led_blink/led_blink.c:17:13:publish_led_status	1
+../src/modules/led_blink/led_blink.c:31:6:led_blink_init	1
+../src/modules/led_blink/led_blink.c:45:17:hz_to_toggle_period_ms	4
+../src/modules/led_blink/led_blink.c:66:6:led_blink_update	14

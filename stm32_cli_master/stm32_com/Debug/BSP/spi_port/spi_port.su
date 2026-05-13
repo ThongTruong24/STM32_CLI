@@ -1,0 +1,7 @@
+../BSP/spi_port/spi_port.c:5:9:spi_port_is_enabled	8	static
+../BSP/spi_port/spi_port.c:18:9:spi_port_write	24	static
+../BSP/spi_port/spi_port.c:27:9:spi_port_read	24	static
+../BSP/spi_port/spi_port.c:36:9:spi_port_transfer	24	static
+../BSP/spi_port/spi_port.c:46:9:spi_port_is_slave	0	static
+../BSP/spi_port/spi_port.c:51:9:spi_port_start_slave_transfer_it	0	static
+../BSP/spi_port/spi_port.c:57:9:spi_port_abort_it	0	static

@@ -1,0 +1,8 @@
+../Application/slave_control_app/slave_control_app.c:8:6:slave_control_app_init	8	static
+../Application/slave_control_app/slave_control_app.c:17:6:slave_control_app_loop	8	static
+../Application/slave_control_app/slave_control_app.c:24:6:slave_control_app_cli_rx_byte	0	static
+../Application/slave_control_app/slave_control_app.c:29:6:slave_control_app_bus_uart_rx_byte	0	static
+../Application/slave_control_app/slave_control_app.c:34:6:slave_control_app_spi_txrx_complete	0	static
+../Application/slave_control_app/slave_control_app.c:39:6:slave_control_app_i2c_rx_complete	0	static
+../Application/slave_control_app/slave_control_app.c:44:6:slave_control_app_i2c_tx_complete	0	static
+../Application/slave_control_app/slave_control_app.c:49:6:slave_control_app_bus_error	0	static

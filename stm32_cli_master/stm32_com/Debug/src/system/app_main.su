@@ -1,0 +1,11 @@
+../src/system/app_main.c:17:13:uart1_rx_push	24	static
+../src/system/app_main.c:27:16:uart1_rx_pop	16	static
+../src/system/app_main.c:38:13:process_uart1_rx	16	static
+../src/system/app_main.c:47:6:app_main_init	16	static
+../src/system/app_main.c:63:6:app_main_loop	8	static
+../src/system/app_main.c:71:6:app_uart_rx_complete	24	static
+../src/system/app_main.c:83:6:app_uart_error	16	static
+../src/system/app_main.c:96:6:app_spi_txrx_complete	16	static
+../src/system/app_main.c:101:6:app_i2c_rx_complete	16	static
+../src/system/app_main.c:106:6:app_i2c_tx_complete	16	static
+../src/system/app_main.c:111:6:app_bus_error	8	static

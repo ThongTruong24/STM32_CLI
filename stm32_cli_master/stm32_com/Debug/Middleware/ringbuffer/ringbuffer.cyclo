@@ -1,0 +1,4 @@
+../Middleware/ringbuffer/ringbuffer.c:3:6:ringbuffer_init	1
+../Middleware/ringbuffer/ringbuffer.c:11:9:ringbuffer_push	2
+../Middleware/ringbuffer/ringbuffer.c:24:9:ringbuffer_pop	2
+../Middleware/ringbuffer/ringbuffer.c:35:10:ringbuffer_available	2

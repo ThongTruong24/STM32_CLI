@@ -1,0 +1,5 @@
+../BSP/gpio_port/gpio_port.c:14:6:gpio_port_on	1
+../BSP/gpio_port/gpio_port.c:23:6:gpio_port_off	1
+../BSP/gpio_port/gpio_port.c:9:6:gpio_port_init	1
+../BSP/gpio_port/gpio_port.c:32:6:gpio_port_toggle	1
+../BSP/gpio_port/gpio_port.c:37:6:gpio_port_write	2

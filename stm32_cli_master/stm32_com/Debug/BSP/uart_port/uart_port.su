@@ -1,0 +1,2 @@
+../BSP/uart_port/uart_port.c:5:9:uart_port_is_enabled	8	static
+../BSP/uart_port/uart_port.c:18:9:uart_port_write	24	static

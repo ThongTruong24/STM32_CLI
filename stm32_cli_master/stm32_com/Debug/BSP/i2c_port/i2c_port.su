@@ -1,0 +1,6 @@
+../BSP/i2c_port/i2c_port.c:5:9:i2c_port_is_enabled	8	static
+../BSP/i2c_port/i2c_port.c:18:9:i2c_port_master_write	24	static
+../BSP/i2c_port/i2c_port.c:28:9:i2c_port_master_read	24	static
+../BSP/i2c_port/i2c_port.c:38:9:i2c_port_slave_write	24	static
+../BSP/i2c_port/i2c_port.c:48:9:i2c_port_start_slave_receive_it	0	static
+../BSP/i2c_port/i2c_port.c:53:9:i2c_port_start_slave_transmit_it	0	static

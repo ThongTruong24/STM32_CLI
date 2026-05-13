@@ -1,0 +1,2 @@
+../Middleware/command_router/command_router.c:3:6:command_router_init	0	static
+../Middleware/command_router/command_router.c:7:9:command_router_execute	0	static

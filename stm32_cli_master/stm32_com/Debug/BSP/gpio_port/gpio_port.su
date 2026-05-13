@@ -1,0 +1,5 @@
+../BSP/gpio_port/gpio_port.c:14:6:gpio_port_on	0	static
+../BSP/gpio_port/gpio_port.c:23:6:gpio_port_off	0	static
+../BSP/gpio_port/gpio_port.c:9:6:gpio_port_init	0	static
+../BSP/gpio_port/gpio_port.c:32:6:gpio_port_toggle	0	static
+../BSP/gpio_port/gpio_port.c:37:6:gpio_port_write	0	static

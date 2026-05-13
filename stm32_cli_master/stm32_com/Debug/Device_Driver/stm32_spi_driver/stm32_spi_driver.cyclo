@@ -1,0 +1,9 @@
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:7:20:stm32_spi_driver_get_handle	2
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:20:9:stm32_spi_driver_write	4
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:35:9:stm32_spi_driver_read	4
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:50:9:stm32_spi_driver_transfer	5
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:65:9:stm32_spi_driver_is_slave	2
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:72:9:stm32_spi_driver_start_slave_transfer_it	5
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:84:9:stm32_spi_driver_abort_it	2
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:91:9:stm32_spi_driver_init	2
+../Device_Driver/stm32_spi_driver/stm32_spi_driver.c:98:9:stm32_spi_driver_deinit	2

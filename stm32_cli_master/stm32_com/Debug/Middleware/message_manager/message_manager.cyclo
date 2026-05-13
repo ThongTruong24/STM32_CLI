@@ -1,0 +1,4 @@
+../Middleware/message_manager/message_manager.c:12:6:message_manager_init	1
+../Middleware/message_manager/message_manager.c:17:9:message_manager_publish	4
+../Middleware/message_manager/message_manager.c:29:9:message_manager_copy	7
+../Middleware/message_manager/message_manager.c:49:10:message_manager_sequence	2
