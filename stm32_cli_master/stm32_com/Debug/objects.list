@@ -1,4 +1,5 @@
 "./Application/cli_app/cli_app.o"
+"./Application/gps_app/gps.o"
 "./Application/led_app/led_app.o"
 "./Application/slave_control_app/slave_control_app.o"
 "./BSP/board_config/board_config.o"

@@ -5,6 +5,7 @@
 
 typedef enum {
     PARAM_UART1_EN = 0,
+    PARAM_UART1_PROTOCOL,
     PARAM_SPI1_EN,
     PARAM_SPI2_EN,
     PARAM_I2C1_EN,
@@ -14,6 +15,11 @@ typedef enum {
     PARAM_LED_DEFAULT_COUNT,
     PARAM_COUNT
 } param_id_t;
+
+typedef enum {
+    UART1_PROTOCOL_SLAVE_CONTROL = 0,
+    UART1_PROTOCOL_GPS_BN220 = 1
+} uart1_protocol_t;
 
 void param_init(void);
 uint8_t param_find(const char *name, param_id_t *id);

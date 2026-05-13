@@ -32,6 +32,7 @@ RM := rm -rf
 -include BSP/board_config/subdir.mk
 -include Application/slave_control_app/subdir.mk
 -include Application/led_app/subdir.mk
+-include Application/gps_app/subdir.mk
 -include Application/cli_app/subdir.mk
 -include objects.mk
 

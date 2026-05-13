@@ -49,6 +49,7 @@
 									<listOptionValue builtIn="false" value="../Application/slave_control_app"/>
 									<listOptionValue builtIn="false" value="../Application/cli_app"/>
 									<listOptionValue builtIn="false" value="../Application/led_app"/>
+									<listOptionValue builtIn="false" value="../Application/gps_app"/>
 									<listOptionValue builtIn="false" value="../Middleware/ringbuffer"/>
 									<listOptionValue builtIn="false" value="../Middleware/message_manager"/>
 									<listOptionValue builtIn="false" value="../Middleware/protocol"/>
@@ -148,6 +149,7 @@
 									<listOptionValue builtIn="false" value="../Application/slave_control_app"/>
 									<listOptionValue builtIn="false" value="../Application/cli_app"/>
 									<listOptionValue builtIn="false" value="../Application/led_app"/>
+									<listOptionValue builtIn="false" value="../Application/gps_app"/>
 									<listOptionValue builtIn="false" value="../Middleware/ringbuffer"/>
 									<listOptionValue builtIn="false" value="../Middleware/message_manager"/>
 									<listOptionValue builtIn="false" value="../Middleware/protocol"/>

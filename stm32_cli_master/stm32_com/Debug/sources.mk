@@ -23,6 +23,7 @@ C_DEPS :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 Application/cli_app \
+Application/gps_app \
 Application/led_app \
 Application/slave_control_app \
 BSP/board_config \

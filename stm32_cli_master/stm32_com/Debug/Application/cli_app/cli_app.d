@@ -11,7 +11,8 @@ Application/cli_app/cli_app.o: ../Application/cli_app/cli_app.c \
  ../Middleware/message_manager/transport_frame_msg.h \
  ../Middleware/message_manager/board_config_msg.h \
  ../Middleware/message_manager/bus_request_msg.h \
- ../Middleware/device_manager/device_manager.h
+ ../Middleware/device_manager/device_manager.h \
+ ../Application/cli_app/../gps_app/gps.h
 ../Application/cli_app/cli_app.h:
 ../Middleware/ringbuffer/ringbuffer.h:
 ../Middleware/message_manager/message_manager.h:
@@ -27,3 +28,4 @@ Application/cli_app/cli_app.o: ../Application/cli_app/cli_app.c \
 ../Middleware/message_manager/board_config_msg.h:
 ../Middleware/message_manager/bus_request_msg.h:
 ../Middleware/device_manager/device_manager.h:
+../Application/cli_app/../gps_app/gps.h:

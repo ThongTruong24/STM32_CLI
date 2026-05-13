@@ -83,6 +83,11 @@ static void device_manager_write(const char *text)
 static uint8_t bus_enabled(board_bus_t bus, uint8_t instance)
 {
     if (bus == BOARD_BUS_UART) {
+        if ((instance == 1U) &&
+            (param_get(PARAM_UART1_PROTOCOL) != UART1_PROTOCOL_SLAVE_CONTROL)) {
+            return 0;
+        }
+
         return uart_port_is_enabled(instance);
     }
 

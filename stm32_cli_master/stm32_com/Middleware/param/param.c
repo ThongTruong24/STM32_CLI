@@ -11,6 +11,9 @@ typedef struct {
 
 static param_entry_t g_params[PARAM_COUNT] = {
     [PARAM_UART1_EN] = {"UART1_EN", 1, 0, 1, 1},
+    [PARAM_UART1_PROTOCOL] = {"UART1_PROTOCOL", UART1_PROTOCOL_SLAVE_CONTROL,
+                              UART1_PROTOCOL_SLAVE_CONTROL, UART1_PROTOCOL_GPS_BN220,
+                              UART1_PROTOCOL_SLAVE_CONTROL},
     [PARAM_SPI1_EN] = {"SPI1_EN", 1, 0, 1, 1},
     [PARAM_SPI2_EN] = {"SPI2_EN", 1, 0, 1, 1},
     [PARAM_I2C1_EN] = {"I2C1_EN", 1, 0, 1, 1},

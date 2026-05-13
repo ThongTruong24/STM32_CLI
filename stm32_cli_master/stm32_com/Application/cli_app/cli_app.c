@@ -12,6 +12,7 @@
 #include "transport_frame_msg.h"
 #include "bus_request_msg.h"
 #include "device_manager.h"
+#include "../gps_app/gps.h"
 
 #define CLI_APP_RX_BUFFER_SIZE 128
 #define CLI_APP_LINE_SIZE 80
@@ -88,6 +89,49 @@ static void write_i32(int32_t value)
     }
 
     write_u32(magnitude);
+}
+
+static void write_fixed_e7(int32_t value)
+{
+    uint32_t magnitude;
+    uint32_t fraction;
+    uint32_t divisor = 1000000UL;
+
+    if (value < 0) {
+        write_raw("-");
+        magnitude = (uint32_t)(-(value + 1)) + 1U;
+    } else {
+        magnitude = (uint32_t)value;
+    }
+
+    write_u32(magnitude / 10000000UL);
+    write_raw(".");
+
+    fraction = magnitude % 10000000UL;
+
+    while (divisor > 0UL) {
+        write_u32(fraction / divisor);
+        fraction %= divisor;
+        divisor /= 10UL;
+    }
+}
+
+static void write_field_or_dash(const char *text)
+{
+    if ((text != 0) && (text[0] != '\0')) {
+        write_raw(text);
+    } else {
+        write_raw("-");
+    }
+}
+
+static void write_char_or_dash(char value)
+{
+    if (value != '\0') {
+        (void)console_port_write((const uint8_t *)&value, 1U, CLI_APP_WRITE_TIMEOUT_MS);
+    } else {
+        write_raw("-");
+    }
 }
 
 static uint8_t streq(const char *a, const char *b)
@@ -218,6 +262,51 @@ static uint8_t parse_bus(const char *token, board_bus_t *bus, uint8_t *instance)
 
 static uint8_t parse_u8(const char *token, uint8_t *value);
 
+static const char *uart1_protocol_name(int32_t protocol)
+{
+    if (protocol == UART1_PROTOCOL_GPS_BN220) {
+        return "gps_bn220";
+    }
+
+    return "slave_control";
+}
+
+static uint8_t parse_uart1_protocol(const char *token, uart1_protocol_t *protocol)
+{
+    uint8_t value;
+
+    if ((token == 0) || (protocol == 0)) {
+        return 0;
+    }
+
+    if ((streq(token, "slave") != 0U) || (streq(token, "slave_control") != 0U)) {
+        *protocol = UART1_PROTOCOL_SLAVE_CONTROL;
+        return 1;
+    }
+
+    if ((streq(token, "gps") != 0U) || (streq(token, "gps_bn220") != 0U) ||
+        (streq(token, "bn220") != 0U)) {
+        *protocol = UART1_PROTOCOL_GPS_BN220;
+        return 1;
+    }
+
+    if (parse_u8(token, &value) == 0U) {
+        return 0;
+    }
+
+    if (value == UART1_PROTOCOL_SLAVE_CONTROL) {
+        *protocol = UART1_PROTOCOL_SLAVE_CONTROL;
+        return 1;
+    }
+
+    if (value == UART1_PROTOCOL_GPS_BN220) {
+        *protocol = UART1_PROTOCOL_GPS_BN220;
+        return 1;
+    }
+
+    return 0;
+}
+
 static void publish_pc_command(topic_id_t topic, int argc, char **argv)
 {
     pc_command_msg_t msg;
@@ -319,6 +408,61 @@ static void handle_board(int argc, char **argv)
     (void)message_manager_publish(TOPIC_BOARD_CONFIG, &msg, sizeof(msg));
     publish_pc_command(TOPIC_BOARD_CONFIG, argc, argv);
     write_raw("ok\r\n");
+}
+
+static void handle_uart1(int argc, char **argv)
+{
+    uart1_protocol_t protocol;
+    int32_t current;
+
+    if (argc < 2) {
+        write_raw("usage: uart1 protocol [0|1|slave|gps]\r\n");
+        write_raw("       uart1 status\r\n");
+        return;
+    }
+
+    if (streq(argv[1], "protocol") != 0U) {
+        if (argc < 3) {
+            current = param_get(PARAM_UART1_PROTOCOL);
+            write_raw("UART1_PROTOCOL ");
+            write_i32(current);
+            write_raw(" ");
+            write_raw(uart1_protocol_name(current));
+            write_raw("\r\n");
+            return;
+        }
+
+        if (parse_uart1_protocol(argv[2], &protocol) == 0U) {
+            write_raw("err: protocol must be 0 slave_control or 1 gps_bn220\r\n");
+            return;
+        }
+
+        if (param_set(PARAM_UART1_PROTOCOL, (int32_t)protocol) == 0U) {
+            write_raw("err: protocol set failed\r\n");
+            return;
+        }
+
+        write_raw("ok UART1_PROTOCOL ");
+        write_i32((int32_t)protocol);
+        write_raw(" ");
+        write_raw(uart1_protocol_name((int32_t)protocol));
+        write_raw("\r\n");
+        return;
+    }
+
+    if (streq(argv[1], "status") != 0U) {
+        current = param_get(PARAM_UART1_PROTOCOL);
+        write_raw("UART1_EN ");
+        write_i32(param_get(PARAM_UART1_EN));
+        write_raw("\r\nUART1_PROTOCOL ");
+        write_i32(current);
+        write_raw(" ");
+        write_raw(uart1_protocol_name(current));
+        write_raw("\r\n");
+        return;
+    }
+
+    write_raw("err: unknown uart1 command\r\n");
 }
 
 static void handle_topic(int argc, char **argv)
@@ -709,6 +853,77 @@ static void handle_led_tx(int argc, char **argv)
     publish_pc_command(TOPIC_TRANSPORT_FRAME, argc, argv);
 }
 
+static void handle_gps(int argc, char **argv)
+{
+    gps_app_status_t status;
+
+    if ((argc < 2) || (streq(argv[1], "status") == 0U)) {
+        write_raw("usage: gps status\r\n");
+        return;
+    }
+
+    gps_app_get_status(&status);
+    write_raw("gps rx_bytes ");
+    write_u32(status.rx_bytes);
+    write_raw("\r\nsentences ");
+    write_u32(status.sentences);
+    write_raw("\r\nfix_valid ");
+    write_u32(status.fix_valid);
+    write_raw("\r\nposition_valid ");
+    write_u32(status.position_valid);
+    write_raw("\r\nfix_quality ");
+    write_u32(status.fix_quality);
+    write_raw("\r\nfix_type ");
+    write_u32(status.fix_type);
+    write_raw("\r\nrmc_status ");
+    write_char_or_dash(status.rmc_status);
+    write_raw("\r\nmode ");
+    write_char_or_dash(status.mode);
+    write_raw("\r\nsatellites_used ");
+    write_u32(status.satellites);
+    write_raw("\r\nsatellites_view ");
+    write_u32(status.satellites_in_view);
+    write_raw("\r\nutc_time ");
+    write_field_or_dash(status.utc_time);
+    write_raw("\r\ndate ");
+    write_field_or_dash(status.date);
+    write_raw("\r\nlatitude ");
+    if (status.position_valid != 0U) {
+        write_fixed_e7(status.latitude_e7);
+    } else {
+        write_raw("-");
+    }
+    write_raw("\r\nlongitude ");
+    if (status.position_valid != 0U) {
+        write_fixed_e7(status.longitude_e7);
+    } else {
+        write_raw("-");
+    }
+    write_raw("\r\nlat_raw ");
+    write_field_or_dash(status.latitude_raw);
+    write_raw(" ");
+    write_char_or_dash(status.ns);
+    write_raw("\r\nlon_raw ");
+    write_field_or_dash(status.longitude_raw);
+    write_raw(" ");
+    write_char_or_dash(status.ew);
+    write_raw("\r\nspeed_knots ");
+    write_field_or_dash(status.speed_knots);
+    write_raw("\r\ncourse_deg ");
+    write_field_or_dash(status.course_deg);
+    write_raw("\r\nhdop ");
+    write_field_or_dash(status.hdop);
+    write_raw("\r\naltitude_m ");
+    write_field_or_dash(status.altitude_m);
+    write_raw("\r\noverflow ");
+    write_u32(status.overflow_count);
+    write_raw("\r\nparse_errors ");
+    write_u32(status.parse_errors);
+    write_raw("\r\nlast ");
+    write_raw(status.last_sentence);
+    write_raw("\r\n");
+}
+
 static void handle_status(void)
 {
     (void)message_manager_publish(TOPIC_LINK_STATUS, &g_link_status, sizeof(g_link_status));
@@ -797,6 +1012,12 @@ static void handle_help(void)
     write_raw("  board i2c1|i2c2 enable|disable\r\n");
     write_raw("  board spi1|spi2 enable|disable\r\n");
     write_raw("  board uart1 enable|disable\r\n");
+    write_raw("\r\nuart1 protocol:\r\n");
+    write_raw("  uart1 protocol              show current protocol\r\n");
+    write_raw("  uart1 protocol 0|slave      slave control protocol\r\n");
+    write_raw("  uart1 protocol 1|gps        GPS BN-220 NMEA input\r\n");
+    write_raw("  uart1 status\r\n");
+    write_raw("  gps status\r\n");
     write_raw("\r\nrequest generic topic:\r\n");
     write_raw("  request uart1 <topic> <response_len> <args...>\r\n");
     write_raw("  request spi1|spi2 <topic> <response_len> <args...>\r\n");
@@ -828,6 +1049,8 @@ static void handle_line(char *line)
         handle_led(argc, argv);
     } else if (streq(argv[0], "board") != 0U) {
         handle_board(argc, argv);
+    } else if (streq(argv[0], "uart1") != 0U) {
+        handle_uart1(argc, argv);
     } else if (streq(argv[0], "topic") != 0U) {
         handle_topic(argc, argv);
     } else if ((streq(argv[0], "frame") != 0U) || (streq(argv[0], "send") != 0U)) {
@@ -842,6 +1065,8 @@ static void handle_line(char *line)
         handle_led_tx(argc, argv);
     } else if (streq(argv[0], "param") != 0U) {
         handle_param(argc, argv);
+    } else if (streq(argv[0], "gps") != 0U) {
+        handle_gps(argc, argv);
     } else if (streq(argv[0], "status") != 0U) {
         handle_status();
     } else {
@@ -955,6 +1180,24 @@ static uint8_t line_is_complete_command(const char *line)
         if (streq(argv[1], "set") != 0U) {
             return (argc >= 4U) ? 1U : 0U;
         }
+    }
+
+    if (streq(argv[0], "uart1") != 0U) {
+        if (argc < 2U) {
+            return 0;
+        }
+
+        if (streq(argv[1], "status") != 0U) {
+            return 1;
+        }
+
+        if (streq(argv[1], "protocol") != 0U) {
+            return (argc >= 3U) ? 1U : 0U;
+        }
+    }
+
+    if (streq(argv[0], "gps") != 0U) {
+        return ((argc >= 2U) && (streq(argv[1], "status") != 0U)) ? 1U : 0U;
     }
 
     return 0;
