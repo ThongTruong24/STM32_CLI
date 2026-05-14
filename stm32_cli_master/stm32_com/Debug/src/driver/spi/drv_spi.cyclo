@@ -1,5 +1,0 @@
-../src/driver/spi/drv_spi.c:8:27:select_spi	3
-../src/driver/spi/drv_spi.c:21:9:drv_spi_is_enabled	5
-../src/driver/spi/drv_spi.c:34:9:drv_spi_write	6
-../src/driver/spi/drv_spi.c:48:9:drv_spi_read	6
-../src/driver/spi/drv_spi.c:62:9:drv_spi_transfer	7

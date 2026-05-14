@@ -1,0 +1,10 @@
+../Middleware/device_manager/device_log.h:21:20:device_log_u32	4
+../Middleware/device_manager/device_log.h:10:20:device_log_write.part.0	1
+../Middleware/device_manager/request_service.c:13:10:request_service_timeout_ms	1
+../Middleware/device_manager/request_service.c:18:6:request_service_init	1
+../Middleware/device_manager/request_service.c:25:6:request_service_encode_led_status_payload	3
+../Middleware/device_manager/request_service.c:41:6:request_service_print_led_status	3
+../Middleware/device_manager/request_service.c:64:6:request_service_handle_data_request	5
+../Middleware/device_manager/request_service.c:109:9:request_service_process_bus_request	9
+../Middleware/device_manager/request_service.c:150:6:request_service_match_uart_response	3
+../Middleware/device_manager/request_service.c:157:6:request_service_update	3

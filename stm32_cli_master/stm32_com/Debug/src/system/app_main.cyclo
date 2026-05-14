@@ -1,8 +1,0 @@
-../src/system/app_main.c:14:6:app_main_init	1
-../src/system/app_main.c:28:6:app_main_loop	1
-../src/system/app_main.c:35:6:app_uart_rx_complete	4
-../src/system/app_main.c:46:6:app_uart_error	5
-../src/system/app_main.c:59:6:app_spi_txrx_complete	1
-../src/system/app_main.c:64:6:app_i2c_rx_complete	1
-../src/system/app_main.c:69:6:app_i2c_tx_complete	1
-../src/system/app_main.c:74:6:app_bus_error	1

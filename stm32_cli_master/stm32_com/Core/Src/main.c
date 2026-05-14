@@ -53,6 +53,7 @@ UART_HandleTypeDef huart2;
 /* USER CODE BEGIN PV */
 static uint8_t g_cli_rx_byte;
 static uint8_t g_uart1_rx_byte;
+static volatile uint8_t g_uart1_rx_armed;
 
 /* USER CODE END PV */
 
@@ -71,6 +72,24 @@ static void MX_USART2_UART_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void service_uart1_rx_state(void)
+{
+  if (slave_control_app_bus_uart_rx_enabled(1) != 0U)
+  {
+    if (g_uart1_rx_armed == 0U)
+    {
+      if (HAL_UART_Receive_IT(&huart1, &g_uart1_rx_byte, 1) == HAL_OK)
+      {
+        g_uart1_rx_armed = 1U;
+      }
+    }
+  }
+  else if (g_uart1_rx_armed != 0U)
+  {
+    (void)HAL_UART_AbortReceive_IT(&huart1);
+    g_uart1_rx_armed = 0U;
+  }
+}
 
 /* USER CODE END 0 */
 
@@ -112,7 +131,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   slave_control_app_init();
   (void)HAL_UART_Receive_IT(&huart2, &g_cli_rx_byte, 1);
-  (void)HAL_UART_Receive_IT(&huart1, &g_uart1_rx_byte, 1);
+  service_uart1_rx_state();
 
   /* USER CODE END 2 */
 
@@ -124,6 +143,7 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
     slave_control_app_loop();
+    service_uart1_rx_state();
   }
   /* USER CODE END 3 */
 }
@@ -421,8 +441,9 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
   }
   else if (huart->Instance == USART1)
   {
+    g_uart1_rx_armed = 0U;
     slave_control_app_bus_uart_rx_byte(1, g_uart1_rx_byte);
-    (void)HAL_UART_Receive_IT(&huart1, &g_uart1_rx_byte, 1);
+    service_uart1_rx_state();
   }
 }
 
@@ -439,7 +460,8 @@ void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
   }
   else if (huart->Instance == USART1)
   {
-    (void)HAL_UART_Receive_IT(&huart1, &g_uart1_rx_byte, 1);
+    g_uart1_rx_armed = 0U;
+    service_uart1_rx_state();
   }
 }
 

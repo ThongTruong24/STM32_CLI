@@ -1,0 +1,12 @@
+../Middleware/device_manager/device_io.c:30:6:device_io_init	1
+../Middleware/device_manager/device_io.c:120:6:device_io_reset_bus	7
+../Middleware/device_manager/device_io.c:137:6:device_io_rx_byte	4
+../Middleware/device_manager/device_io.c:149:6:device_io_rx_bytes	1
+../Middleware/device_manager/device_io.c:154:9:device_io_receive_frame	6
+../Middleware/device_manager/device_io.c:187:6:device_io_slave_start	2
+../Middleware/device_manager/device_io.c:197:6:device_io_spi_txrx_complete	2
+../Middleware/device_manager/device_io.c:204:6:device_io_i2c_rx_complete	2
+../Middleware/device_manager/device_io.c:211:6:device_io_i2c_tx_complete	2
+../Middleware/device_manager/device_io.c:218:6:device_io_bus_error	1
+../Middleware/device_manager/device_io.c:223:6:device_io_set_slave_response_frame	8
+../Middleware/device_manager/device_io.c:82:6:device_io_update	10

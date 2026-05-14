@@ -6,6 +6,18 @@
 
 static uint8_t apply_i2c(uint8_t instance, board_config_action_t action)
 {
+    int32_t current = -1;
+
+    if (instance == 1U) {
+        current = param_get(PARAM_I2C1_EN);
+    } else if (instance == 2U) {
+        current = param_get(PARAM_I2C2_EN);
+    }
+
+    if ((current >= 0) && (current == (int32_t)(action == BOARD_CONFIG_ENABLE))) {
+        return 1;
+    }
+
     return (action == BOARD_CONFIG_ENABLE) ?
         stm32_i2c_driver_init(instance) :
         stm32_i2c_driver_deinit(instance);
@@ -13,6 +25,18 @@ static uint8_t apply_i2c(uint8_t instance, board_config_action_t action)
 
 static uint8_t apply_spi(uint8_t instance, board_config_action_t action)
 {
+    int32_t current = -1;
+
+    if (instance == 1U) {
+        current = param_get(PARAM_SPI1_EN);
+    } else if (instance == 2U) {
+        current = param_get(PARAM_SPI2_EN);
+    }
+
+    if ((current >= 0) && (current == (int32_t)(action == BOARD_CONFIG_ENABLE))) {
+        return 1;
+    }
+
     return (action == BOARD_CONFIG_ENABLE) ?
         stm32_spi_driver_init(instance) :
         stm32_spi_driver_deinit(instance);
@@ -20,6 +44,11 @@ static uint8_t apply_spi(uint8_t instance, board_config_action_t action)
 
 static uint8_t apply_uart(uint8_t instance, board_config_action_t action)
 {
+    if ((instance == 1U) &&
+        (param_get(PARAM_UART1_EN) == (int32_t)(action == BOARD_CONFIG_ENABLE))) {
+        return 1;
+    }
+
     return (action == BOARD_CONFIG_ENABLE) ?
         stm32_uart_driver_init(instance) :
         stm32_uart_driver_deinit(instance);

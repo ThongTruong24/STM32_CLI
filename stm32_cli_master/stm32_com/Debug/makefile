@@ -14,7 +14,6 @@ RM := rm -rf
 -include Middleware/param/subdir.mk
 -include Middleware/message_manager/subdir.mk
 -include Middleware/device_manager/subdir.mk
--include Middleware/command_router/subdir.mk
 -include Drivers/STM32F1xx_HAL_Driver/Src/subdir.mk
 -include Device_Driver/stm32_uart_driver/subdir.mk
 -include Device_Driver/stm32_time_driver/subdir.mk
@@ -33,6 +32,7 @@ RM := rm -rf
 -include Application/slave_control_app/subdir.mk
 -include Application/led_app/subdir.mk
 -include Application/gps_app/subdir.mk
+-include Application/command_router/subdir.mk
 -include Application/cli_app/subdir.mk
 -include objects.mk
 

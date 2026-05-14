@@ -1,4 +1,7 @@
-../Middleware/message_manager/message_manager.c:12:6:message_manager_init	0	static
-../Middleware/message_manager/message_manager.c:17:9:message_manager_publish	16	static
-../Middleware/message_manager/message_manager.c:29:9:message_manager_copy	24	static
-../Middleware/message_manager/message_manager.c:49:10:message_manager_sequence	0	static
+../Middleware/message_manager/message_manager.c:32:6:message_manager_init	8	static
+../Middleware/message_manager/message_manager.c:41:9:message_manager_publish	16	static,ignoring_inline_asm
+../Middleware/message_manager/message_manager.c:57:9:message_manager_copy	32	static,ignoring_inline_asm
+../Middleware/message_manager/message_manager.c:90:10:message_manager_sequence	0	static,ignoring_inline_asm
+../Middleware/message_manager/message_manager.c:106:9:message_manager_enqueue	32	static,ignoring_inline_asm
+../Middleware/message_manager/message_manager.c:137:9:message_manager_dequeue	40	static,ignoring_inline_asm
+../Middleware/message_manager/message_manager.c:198:9:message_manager_dequeue_any	24	static,ignoring_inline_asm

@@ -1,0 +1,7 @@
+../Middleware/device_manager/device_log.h:21:20:device_log_u32	4
+../Middleware/device_manager/protocol_service.c:14:27:select_parser	6
+../Middleware/device_manager/device_log.h:10:20:device_log_write.part.0	1
+../Middleware/device_manager/protocol_service.c:56:6:protocol_service_init	1
+../Middleware/device_manager/protocol_service.c:65:6:protocol_service_reset_bus	2
+../Middleware/device_manager/protocol_service.c:74:6:protocol_service_feed_byte	11
+../Middleware/device_manager/protocol_service.c:106:6:protocol_service_feed_bytes	3

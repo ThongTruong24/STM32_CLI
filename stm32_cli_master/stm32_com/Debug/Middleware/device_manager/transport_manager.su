@@ -1,0 +1,6 @@
+../Middleware/device_manager/device_log.h:10:20:device_log_write.part.0	8	static
+../Middleware/device_manager/device_log.h:50:20:device_log_bus_bytes.part.0.constprop	32	static
+../Middleware/device_manager/transport_manager.c:13:9:transport_manager_bus_enabled	8	static
+../Middleware/device_manager/transport_manager.c:35:9:transport_manager_send_frame	160	static
+../Middleware/device_manager/transport_manager.c:87:6:transport_manager_send_response_frame	96	static
+../Middleware/device_manager/transport_manager.c:116:9:transport_manager_send_request_frame	112	static

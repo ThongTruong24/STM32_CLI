@@ -1,5 +1,0 @@
-../src/driver/led/drv_led.c:8:6:drv_led_init	8	static
-../src/driver/led/drv_led.c:13:6:drv_led_on	8	static
-../src/driver/led/drv_led.c:22:6:drv_led_off	8	static
-../src/driver/led/drv_led.c:31:6:drv_led_toggle	8	static
-../src/driver/led/drv_led.c:36:6:drv_led_write	16	static

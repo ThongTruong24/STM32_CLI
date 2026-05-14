@@ -63,12 +63,13 @@ static uint16_t hz_to_toggle_period_ms(uint16_t hz)
     return (uint16_t)period_ms;
 }
 
-void led_app_update(void)
+void led_app_handle_control(const led_control_msg_t *msg)
 {
-    led_control_msg_t msg;
+    if (msg == 0) {
+        return;
+    }
 
-    if (message_manager_copy(TOPIC_LED_CONTROL, &msg, sizeof(msg), &g_led_sequence) != 0U) {
-        switch (msg.command) {
+    switch (msg->command) {
         case LED_CMD_ON:
             g_blink_enabled = 0;
             g_counted_blink = 0;
@@ -97,25 +98,29 @@ void led_app_update(void)
             g_blink_enabled = 1;
             g_counted_blink = 0;
             g_blink_hz = 0;
-            g_blink_period_ms = (msg.period_ms == 0U) ? 500U : msg.period_ms;
+            g_blink_period_ms = (msg->period_ms == 0U) ? 500U : msg->period_ms;
             g_last_toggle_ms = system_time_port_get_ms();
             publish_led_status();
             break;
         case LED_CMD_BLINK_HZ_COUNT:
             g_blink_enabled = 1;
-            g_counted_blink = (msg.count == 0U) ? 0U : 1U;
+            g_counted_blink = (msg->count == 0U) ? 0U : 1U;
             g_led_state = LED_STATE_OFF;
-            g_blink_hz = msg.hz;
-            g_blink_period_ms = hz_to_toggle_period_ms(msg.hz);
-            g_remaining_toggles = (msg.count > 32767U) ? 65535U : (uint16_t)(msg.count * 2U);
+            g_blink_hz = msg->hz;
+            g_blink_period_ms = hz_to_toggle_period_ms(msg->hz);
+            g_remaining_toggles = (msg->count > 32767U) ? 65535U : (uint16_t)(msg->count * 2U);
             g_last_toggle_ms = system_time_port_get_ms();
             gpio_port_off();
             publish_led_status();
             break;
         default:
             break;
-        }
     }
+}
+
+void led_app_update(void)
+{
+    (void)g_led_sequence;
 
     if ((g_blink_enabled != 0U) &&
         ((system_time_port_get_ms() - g_last_toggle_ms) >= g_blink_period_ms)) {

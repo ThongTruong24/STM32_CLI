@@ -1,7 +1,0 @@
-../src/lib/param/param.c:23:6:param_init	16	static
-../src/lib/param/param.c:32:9:param_find	24	static
-../src/lib/param/param.c:50:13:param_name	16	static
-../src/lib/param/param.c:59:9:param_get	16	static
-../src/lib/param/param.c:68:9:param_set	16	static
-../src/lib/param/param.c:82:9:param_set_by_name	24	static
-../src/lib/param/param.c:93:9:param_get_by_name	24	static

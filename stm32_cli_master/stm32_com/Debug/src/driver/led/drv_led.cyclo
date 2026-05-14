@@ -1,5 +1,0 @@
-../src/driver/led/drv_led.c:8:6:drv_led_init	1
-../src/driver/led/drv_led.c:13:6:drv_led_on	1
-../src/driver/led/drv_led.c:22:6:drv_led_off	1
-../src/driver/led/drv_led.c:31:6:drv_led_toggle	1
-../src/driver/led/drv_led.c:36:6:drv_led_write	2

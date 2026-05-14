@@ -23,6 +23,7 @@ C_DEPS :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 Application/cli_app \
+Application/command_router \
 Application/gps_app \
 Application/led_app \
 Application/slave_control_app \
@@ -41,7 +42,6 @@ Device_Driver/stm32_spi_driver \
 Device_Driver/stm32_time_driver \
 Device_Driver/stm32_uart_driver \
 Drivers/STM32F1xx_HAL_Driver/Src \
-Middleware/command_router \
 Middleware/device_manager \
 Middleware/message_manager \
 Middleware/param \

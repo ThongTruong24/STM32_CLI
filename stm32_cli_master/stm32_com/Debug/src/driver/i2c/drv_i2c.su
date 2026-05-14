@@ -1,5 +1,0 @@
-../src/driver/i2c/drv_i2c.c:8:27:select_i2c	16	static
-../src/driver/i2c/drv_i2c.c:21:9:drv_i2c_is_enabled	16	static
-../src/driver/i2c/drv_i2c.c:34:9:drv_i2c_master_write	32	static
-../src/driver/i2c/drv_i2c.c:47:9:drv_i2c_master_read	32	static
-../src/driver/i2c/drv_i2c.c:60:9:drv_i2c_slave_write	32	static

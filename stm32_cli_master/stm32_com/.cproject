@@ -55,7 +55,7 @@
 									<listOptionValue builtIn="false" value="../Middleware/protocol"/>
 									<listOptionValue builtIn="false" value="../Middleware/param"/>
 									<listOptionValue builtIn="false" value="../Middleware/device_manager"/>
-									<listOptionValue builtIn="false" value="../Middleware/command_router"/>
+									<listOptionValue builtIn="false" value="../Application/command_router"/>
 									<listOptionValue builtIn="false" value="../BSP/uart_port"/>
 									<listOptionValue builtIn="false" value="../BSP/spi_port"/>
 									<listOptionValue builtIn="false" value="../BSP/i2c_port"/>
@@ -155,7 +155,7 @@
 									<listOptionValue builtIn="false" value="../Middleware/protocol"/>
 									<listOptionValue builtIn="false" value="../Middleware/param"/>
 									<listOptionValue builtIn="false" value="../Middleware/device_manager"/>
-									<listOptionValue builtIn="false" value="../Middleware/command_router"/>
+									<listOptionValue builtIn="false" value="../Application/command_router"/>
 									<listOptionValue builtIn="false" value="../BSP/uart_port"/>
 									<listOptionValue builtIn="false" value="../BSP/spi_port"/>
 									<listOptionValue builtIn="false" value="../BSP/i2c_port"/>

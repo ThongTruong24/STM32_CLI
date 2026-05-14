@@ -1,5 +1,0 @@
-../platforms/stm32/board/board_config.c:12:16:apply_i2c	24	static
-../platforms/stm32/board/board_config.c:31:16:apply_spi	24	static
-../platforms/stm32/board/board_config.c:50:16:apply_uart	24	static
-../platforms/stm32/board/board_config.c:69:9:board_config_apply	24	static
-../platforms/stm32/board/board_config.c:109:13:board_config_bus_name	16	static
